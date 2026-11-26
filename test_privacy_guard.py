@@ -32,6 +32,21 @@ class PrivacyGuardTests(unittest.TestCase):
         self.assertIn("Request to delete my personal information", output.getvalue())
         self.assertIn("https://example.test/profile", output.getvalue())
 
+    def test_hibp_setup_does_not_request_or_print_key(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            privacy_guard._show_hibp_setup()
+        self.assertIn("haveibeenpwned.com/API/Key", output.getvalue())
+        self.assertIn("read -rsp", output.getvalue())
+        self.assertNotIn("HIBP_API_KEY=", output.getvalue())
+
+    def test_exposure_checklist_contains_account_recovery_steps(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            privacy_guard._show_exposure_response_checklist()
+        self.assertIn("multifactor authentication", output.getvalue())
+        self.assertIn("official website", output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

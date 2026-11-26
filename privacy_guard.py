@@ -172,6 +172,43 @@ def _show_resources() -> None:
     )
 
 
+def _show_hibp_setup() -> None:
+    print(
+        "\nSet up an HIBP API key:\n"
+        "1. Open https://haveibeenpwned.com/API/Key and sign in to your HIBP dashboard.\n"
+        "2. In the dashboard, purchase or manage an API key if required for your account.\n"
+        "3. Copy the key privately. Never post it, commit it, or send it to anyone.\n"
+        "4. In Kali Bash, enter it as a hidden prompt in the same terminal:\n\n"
+        "   read -rsp \"HIBP API key: \" HIBP_API_KEY; echo\n"
+        "   export HIBP_API_KEY\n"
+        "   python3 privacy_guard.py\n\n"
+        "5. Choose option 2. The email is sent to HIBP only after you confirm.\n"
+        "The key is held in this terminal session; close the terminal when finished.\n"
+        "See https://haveibeenpwned.com/API/v3 for API details."
+    )
+
+
+def _show_exposure_response_checklist() -> None:
+    print(
+        "\nPersonal exposure response checklist:\n"
+        "1. Save the source page URL and the date you found it; avoid reposting "
+        "the exposed information.\n"
+        "2. Contact the source site's official privacy/support channel and request "
+        "removal. Keep a copy of your request.\n"
+        "3. If an account may be affected, change its password on the official "
+        "site and anywhere else you reused it.\n"
+        "4. Turn on multifactor authentication, review active sessions and recovery "
+        "details, and revoke anything unfamiliar.\n"
+        "5. Watch for suspicious messages or account activity. Do not follow "
+        "unexpected links or share verification codes.\n"
+        "6. If financial or identity data is involved, contact the relevant bank, "
+        "provider, or local identity-theft service using its official website.\n"
+        "7. Once the source is removed, request search-result refresh/removal "
+        "through the search engine's official process.\n"
+        "Do not send passwords, recovery codes, or unnecessary ID documents."
+    )
+
+
 def main() -> int:
     print("Privacy Guard — local, consent-based privacy helpers")
     while True:
@@ -180,7 +217,9 @@ def main() -> int:
             "\n2) Check my email against HIBP breach records"
             "\n3) Draft a personal-information deletion request"
             "\n4) Show official privacy resources"
-            "\n5) Exit"
+            "\n5) Show HIBP API key setup instructions"
+            "\n6) Show an exposure response checklist"
+            "\n7) Exit"
         )
         choice = input("> ").strip()
         if choice == "1":
@@ -194,10 +233,14 @@ def main() -> int:
         elif choice == "4":
             _show_resources()
         elif choice == "5":
+            _show_hibp_setup()
+        elif choice == "6":
+            _show_exposure_response_checklist()
+        elif choice == "7":
             print("Done. Identifiers were not saved by this tool.")
             return 0
         else:
-            print("Choose an option from 1 to 5.")
+            print("Choose an option from 1 to 7.")
 
 
 if __name__ == "__main__":
